@@ -1,0 +1,23 @@
+# Secrets and environment
+.env
+.cliniq_local_key
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local data and generated warehouse
+data/
+*.db
+*.db-shm
+*.db-wal
+*.zip
+
+# Generated reports (keep folder via .gitkeep)
+reports/*.json
+reports/*.csv
+!reports/.gitkeep
