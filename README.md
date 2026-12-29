@@ -4,7 +4,6 @@
 
 Turning fragmented clinical records into trustworthy research insights.
 
-> Submission for **Dumroo Hackathon 2026, Problem 3: Mini Clinical Data Platform**
 
 ---
 
