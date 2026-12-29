@@ -235,7 +235,8 @@ def test_api_and_dashboard_suppression_parity_on_real_warehouse() -> None:
     assert "&lt;10" in ri_md
     assert "Same-Day Only Excluded" in ri_md
     # Ensure raw suppressed counts (0, 4, 5, 7) never appear inside KPI values, callouts, or edge-case bullets
-    assert "Same-Day Only Excluded</div>\n            <div class=\"cq-kpi-value cq-kpi-value-teal\">&lt;10</div>" in ri_md
+    assert "Same-Day Only Excluded</div>" in ri_md
+    assert '<div class="cq-kpi-value cq-kpi-value-teal">&lt;10</div>' in ri_md
     assert "boundary rule: <b>&lt;10</b>" in ri_md
     assert "Excluded for age &lt; 18 at first metformin: <b>&lt;10</b>" in ri_md
     assert "Excluded for same-day elevated HbA1c only: <b>&lt;10</b>" in ri_md

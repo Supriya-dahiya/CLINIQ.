@@ -576,12 +576,14 @@ def render_kpi_card(
 ) -> None:
     card_cls = "cq-kpi cq-kpi-teal" if accent else "cq-kpi"
     val_cls = "cq-kpi-value cq-kpi-value-teal" if accent else "cq-kpi-value"
+    safe_val = str(value).replace("<", "&lt;").replace(">", "&gt;")
+    safe_sub = str(sub).replace("<", "&lt;").replace(">", "&gt;")
     st.markdown(
         f"""
         <div class="{card_cls}">
             <div class="cq-kpi-label">{label}</div>
-            <div class="{val_cls}">{value}</div>
-            <div class="cq-kpi-sub">{sub}</div>
+            <div class="{val_cls}">{safe_val}</div>
+            <div class="cq-kpi-sub">{safe_sub}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -598,14 +600,12 @@ def render_step_flow(steps: List[Dict[str, Any]]) -> None:
             else ""
         )
         cards.append(
-            f"""
-            <div class="cq-step{active_cls}">
-                <div class="cq-step-num">{i}</div>
-                <div class="cq-step-title">{step['title']}</div>
-                <div class="cq-step-meta">{step.get('meta', '')}</div>
-                {val_html}
-            </div>
-            """
+            f'<div class="cq-step{active_cls}">'
+            f'<div class="cq-step-num">{i}</div>'
+            f'<div class="cq-step-title">{step["title"]}</div>'
+            f'<div class="cq-step-meta">{step.get("meta", "")}</div>'
+            f"{val_html}"
+            f"</div>"
         )
     st.markdown(f'<div class="cq-flow-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
